@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Online Shopping</title>
-  <!-- Linking external CSS file -->
+  
   <link rel="stylesheet" href="CSS/Style.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
     <a href="#">Products</a>
     <a href="#">Cart</a>
     <a href="Login.jsp">Login</a>
-    <a href="#">Register</a>
+    <a href="SignUp.jsp">Register</a>
   </nav>
 
   <main>
