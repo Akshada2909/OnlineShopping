@@ -3,7 +3,9 @@ package com.model;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Vector;
 
@@ -89,6 +91,74 @@ public class DAO {
 			return li;
 	}
 	
+	
+	public List<Category> getCategories() {
+	    List<Category> list = new ArrayList<>();
+	    try {
+	        Connection con = getcon(); // tumhara existing getcon() method
+	        String sql = "SELECT category_id, category_name, category_image FROM categories";
+	        PreparedStatement pst = con.prepareStatement(sql);
+	        ResultSet rs = pst.executeQuery();
+	        while(rs.next()) {
+	            Category c = new Category(
+	                rs.getInt("category_id"),
+	                rs.getString("category_name"),
+	                rs.getString("category_image")
+	            );
+	            list.add(c);
+	        }
+	    } catch(Exception e) {
+	        e.printStackTrace();
+	    }
+	    return list;
+	}
+	
+	 // Fetch All Categories
+    public List<Category> getAllCategories() {
+        List<Category> list = new ArrayList<>();
+
+        try {
+            Connection con = getcon();
+            String sql = "SELECT * FROM categories";
+            PreparedStatement pst = con.prepareStatement(sql);
+            ResultSet rs = pst.executeQuery();
+
+            while(rs.next()) {
+                Category c = new Category(
+                    rs.getInt("category_id"),
+                    rs.getString("category_name"),
+                    rs.getString("category_image")
+                );
+                list.add(c);
+            }
+
+        } catch(Exception e) { e.printStackTrace(); }
+        return list;
+    }
+
+	
+	public List<Category> searchCategories(String keyword) {
+	    List<Category> list = new ArrayList<>();
+	    try {
+	    	 Connection con = getcon(); // tumhara existing getcon() method
+	        String query = "SELECT * FROM categories WHERE category_name LIKE ?";
+	        PreparedStatement ps = con.prepareStatement(query);
+	        ps.setString(1, "%" + keyword + "%");
+	        ResultSet rs = ps.executeQuery();
+
+	        while (rs.next()) {
+	            Category c = new Category();
+	            c.setId(rs.getInt("category_id"));
+	            c.setName(rs.getString("category_name"));
+	            c.setImage(rs.getString("category_image"));
+	            list.add(c);
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	    return list;
+	}
+
 	
 
 }

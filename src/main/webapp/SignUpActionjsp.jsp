@@ -1,3 +1,4 @@
+
 <%@page import="com.model.DAO"%>
 <%@page import="com.model.Data"%>
 
@@ -47,13 +48,17 @@ out.println(DOB);
 DAO ss=new DAO();
 
 int res=ss.signUp(d);
+    
+    
 if(res>0){
 	response.sendRedirect("SignUp.jsp?msg=valid");
 }else{
 	response.sendRedirect("SignUp.jsp?msg=invalid");
 }
 
+
 }catch(Exception e){
+     
 	response.sendRedirect("SignUp.jsp?msg=invalid");
 	e.printStackTrace();
 }
@@ -63,3 +68,7 @@ if(res>0){
 
 </body>
 </html>
+
+
+
+ 

@@ -100,7 +100,7 @@
     <h2>Welcome Back</h2>
 
     <form method="post" action="LoginAction.jsp">
-        
+            <input type="hidden" name="redirect" value="<%= request.getHeader("Referer") %>">
             <input type="text" name="email" placeholder="Enter Email" required>
             <br><br>
             

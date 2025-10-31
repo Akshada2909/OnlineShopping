@@ -136,7 +136,7 @@
     <img src="images/fashoin.jpg" alt="Fashion Sale">
     <img src="images/mobile.jpg" alt="Mobile Offers">
     <img src="images/watch.jpg" alt="Smart Watches Deal">
-    <img src="images/home1.jpg" alt="Home Appliances">
+    <img src="images/earings.jpg" alt="Jewellery">
     <img src="images/makup.jpg" alt="Makeup Products">
   </div>
 </div>

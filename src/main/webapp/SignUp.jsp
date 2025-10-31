@@ -157,6 +157,8 @@
         if("invalid".equals(msg)){ %>
             <p class="msg-error">❌ Registration Failed! Try Again.</p>
     <% } %>
+    
+    <a href="Home.jsp" class="back-btn">⬅ Back to Home</a>
 </div>
 
 </body>
